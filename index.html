@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrabBunny: tutto quello che salvi, finalmente in una lista</title>
+<meta name="description" content="Condividi un video da TikTok, Instagram o YouTube: GrabBunny legge testo e parlato e lo mette nella lista giusta. Ricette, film, posti. Gratis.">
+<link rel="canonical" href="https://lucarock94.github.io/grabbunny-releases/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucarock94.github.io/grabbunny-releases/">
+<meta property="og:site_name" content="GrabBunny">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="GrabBunny: tutto quello che salvi, finalmente in una lista">
+<meta property="og:description" content="Condividi un video da TikTok, Instagram o YouTube: GrabBunny lo trasforma in una lista. Gratis, senza account.">
+<meta property="og:image" content="https://lucarock94.github.io/grabbunny-releases/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- TODO: Google Search Console, sostituire il valore -->
+<!-- <meta name="google-site-verification" content="TOKEN"> -->
+<meta name="theme-color" content="#0A0A0F">
+<link rel="icon" href="logo-72.png">
+<link rel="apple-touch-icon" href="grabbunny.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GrabBunny",
+  "url": "https://lucarock94.github.io/grabbunny-releases/",
+  "image": "https://lucarock94.github.io/grabbunny-releases/og.png",
+  "description": "Condividi un video da TikTok, Instagram o YouTube: GrabBunny legge il testo a schermo e il parlato e lo mette nella lista giusta.",
+  "operatingSystem": "Android",
+  "applicationCategory": "LifestyleApplication",
+  "inLanguage": "it",
+  "downloadUrl": "https://github.com/lucarock94/grabbunny-releases/releases/latest/download/grabbunny.apk",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Come si installa GrabBunny su Android?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Tocca Installa su Android dal telefono, apri il file grabbunny.apk dalle notifiche, consenti al browser di installare app sconosciute solo per questa volta e tocca Installa." } },
+    { "@type": "Question", "name": "Perché Android mostra un avviso quando installo GrabBunny?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Android avvisa per ogni app installata fuori dal Play Store. Play Protect può chiedere di analizzarla: puoi accettare. Il file viene dalla pagina ufficiale delle versioni su GitHub." } },
+    { "@type": "Question", "name": "È sicuro installare un APK fuori dal Play Store?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sì, se il file viene da una fonte ufficiale. GrabBunny si installa solo dalla pagina delle versioni su GitHub, con la firma di GrabBunny: Android non installa sopra un aggiornamento firmato da qualcun altro." } },
+    { "@type": "Question", "name": "Come ricevo gli aggiornamenti di GrabBunny?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usa Obtainium con l'indirizzo della pagina delle versioni di GrabBunny su GitHub, oppure torna sul sito: il pulsante installa sempre l'ultima versione." } },
+    { "@type": "Question", "name": "Quanto costa GrabBunny?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Niente. La beta è gratuita, senza account e senza pubblicità." } }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#0A0A0F; --card:#15151d; --line:#262632; --ink:#f4f4f7; --muted:#a3a3b2;
+    --accent:#EA0E95; --on-accent:#000; /* bianco su #EA0E95 è 4.2:1, nero 5.0:1 (vedi theme.dart) */
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; font-size:17px; line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  main,footer{max-width:960px; margin:0 auto; padding:0 20px}
+  a{color:var(--ink)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
+
+  .top{display:flex; align-items:center; gap:10px; padding:20px 0}
+  .top img{width:36px; height:36px; border-radius:9px}
+  .top b{font-size:20px; letter-spacing:-.01em}
+  .top .tag{margin-left:auto; font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:99px; padding:3px 10px}
+
+  .hero{padding:48px 0 40px}
+  h1{font-size:clamp(34px,6vw,56px); line-height:1.08; letter-spacing:-.03em; margin:0 0 18px; max-width:14em}
+  h1 em{font-style:normal; color:var(--accent)}
+  .lead{font-size:clamp(18px,2.4vw,21px); color:var(--muted); max-width:34em; margin:0 0 28px}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  .btn{display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:12px 22px; border-radius:12px;
+    font-weight:700; text-decoration:none; font-size:17px}
+  .btn.primary{background:var(--accent); color:var(--on-accent)}
+  .btn.ghost{border:1px solid var(--line); color:var(--ink)}
+  .btn:hover{filter:brightness(1.08)}
+  .small{font-size:14px; color:var(--muted); margin:12px 0 0}
+
+  .demo{margin:8px 0 0; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--card);
+    aspect-ratio:9/16; max-width:300px}
+  .demo video{width:100%; height:100%; object-fit:cover; display:block}
+  .hero-grid{display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center}
+
+  section{padding:48px 0; border-top:1px solid var(--line)}
+  h2{font-size:clamp(26px,3.6vw,34px); line-height:1.2; letter-spacing:-.02em; margin:0 0 8px}
+  .sub{color:var(--muted); margin:0 0 28px; max-width:36em}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px}
+  .card .ico{font-size:28px; line-height:1}
+  .card h3{font-size:18px; margin:10px 0 6px}
+  .card h3 a{text-decoration:none}
+  .card h3 a:hover{color:var(--accent)}
+  .card p{margin:0; color:var(--muted); font-size:15px}
+  .card .from{display:block; margin-top:12px; font-size:13px; color:var(--ink); opacity:.8}
+
+  ol.steps{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; counter-reset:s}
+  ol.steps li{counter-increment:s; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px}
+  ol.steps li::before{content:counter(s); display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%;
+    background:var(--accent); color:var(--on-accent); font-weight:800; margin-bottom:10px}
+  ol.steps b{display:block; margin-bottom:4px}
+  ol.steps span{color:var(--muted); font-size:15px}
+
+  .facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px 28px; margin:0; padding:0; list-style:none}
+  .facts li{padding-left:28px; position:relative}
+  .facts li::before{content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:800}
+
+  details{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:0 20px; margin:0 0 10px}
+  summary{cursor:pointer; padding:16px 0; font-weight:700; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; float:right; color:var(--muted); font-weight:400}
+  details[open] summary::after{content:"–"}
+  details > div{padding:0 0 18px; color:var(--muted)}
+  details ol, details ul{padding-left:1.3em; margin:6px 0}
+  details li{margin:4px 0}
+
+  .ios{display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center; justify-content:space-between;
+    background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px}
+  .ios p{margin:0; color:var(--muted)}
+
+  ul.links{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:4px 28px}
+  ul.links a{display:block; padding:10px 0; border-bottom:1px solid var(--line); text-decoration:none}
+  ul.links a:hover{color:var(--accent)}
+
+  footer{padding:32px 20px 48px; color:var(--muted); font-size:14px; border-top:1px solid var(--line)}
+  footer a{color:var(--muted)}
+
+  @media (max-width:720px){
+    .hero-grid{grid-template-columns:1fr}
+    .demo{max-width:240px}
+    .top .tag{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!--
+  CONFIGURAZIONE prima della pubblicazione: cerca "TODO" in tutti i file di site/.
+  - URL del sito: https://lucarock94.github.io/grabbunny-releases/ (canonical, og:url, sitemap.xml, robots.txt)
+  - Telegram: rimandato. Quando c'è il gruppo, aggiungere il link in index (sezione iPhone, footer) e in privacy.html.
+  - Video demo: demo.mp4 (verticale, < 4 MB) e demo.jpg come anteprima. Finché mancano, il riquadro si nasconde da solo.
+-->
+<main>
+  <header class="top">
+    <img src="logo-72.png" alt="" width="36" height="36">
+    <b>GrabBunny</b>
+    <span class="tag">Beta gratuita · Android</span>
+  </header>
+
+  <div class="hero hero-grid">
+    <div>
+      <h1>Tutto quello che salvi, <em>finalmente in una lista.</em></h1>
+      <p class="lead">Ricette, album, film, libri, posti. Condividi un video o un post da TikTok, Instagram o YouTube: GrabBunny legge il testo a schermo e quello che si dice, e lo mette nella lista giusta.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/lucarock94/grabbunny-releases/releases/latest/download/grabbunny.apk">Installa su Android</a>
+        <a class="btn ghost" href="#installa">Come si installa</a>
+      </div>
+      <p class="small">Gratis, senza account, senza pubblicità. Su iPhone arriva presto: <a href="#iphone">dettagli</a>.</p>
+    </div>
+    <figure class="demo" aria-label="Video dimostrativo di GrabBunny">
+      <!-- TODO: demo.mp4 e demo.jpg -->
+      <video src="demo.mp4" poster="demo.jpg" autoplay muted loop playsinline preload="metadata"
+        onerror="this.closest('figure').hidden=true"></video>
+    </figure>
+  </div>
+
+  <section aria-labelledby="cosa">
+    <h2 id="cosa">Quella lista che hai visto e non trovi più</h2>
+    <p class="sub">Internet è pieno di liste. Le salviamo tutte e le perdiamo tutte. GrabBunny le tiene insieme, per argomento.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="ico" aria-hidden="true">🍝</div>
+        <h3><a href="ricette-da-tiktok-instagram.html">Ricette</a></h3>
+        <p>Ingredienti e passaggi, anche quando sono solo detti a voce. La lista della spesa va su Bring! in un tocco.</p>
+        <span class="from">"Carbonara in 10 minuti" → 6 ingredienti</span>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">💿</div>
+        <h3><a href="album-da-ascoltare.html">Dischi da ascoltare</a></h3>
+        <p>Quel video "10 album che ti cambiano la vita" diventa una lista da spuntare.</p>
+        <span class="from">Reel di 40 secondi → 10 album</span>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">🎬</div>
+        <h3><a href="film-serie-da-vedere.html">Film e serie</a></h3>
+        <p>Consigli per la serata, horror sottovalutati, serie da recuperare: tutto in un'unica lista.</p>
+        <span class="from">TikTok "film per stasera" → 7 titoli</span>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">📍</div>
+        <h3><a href="posti-da-visitare-tiktok.html">Posti e viaggi</a></h3>
+        <p>Il ristorante a Lisbona, il borgo in Toscana, la libreria a Milano. Pronti quando parti.</p>
+        <span class="from">"5 posti a Napoli" → 5 indirizzi</span>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="come">
+    <h2 id="come">Come funziona</h2>
+    <p class="sub">Non devi aprire GrabBunny per salvare. Parti dall'app dove stai già guardando.</p>
+    <ol class="steps">
+      <li><b>Condividi</b><span>Su TikTok, Instagram o YouTube tocca Condividi e scegli GrabBunny. Va bene anche un link a una pagina web o un video della galleria.</span></li>
+      <li><b>GrabBunny legge</b><span>Il testo a schermo, il parlato e la descrizione. Ne fa un riassunto con un elenco pulito.</span></li>
+      <li><b>Ritrovi tutto</b><span>Il contenuto finisce nella lista giusta, con il link al post originale. Lo modifichi, lo spunti, lo condividi.</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Le tue liste restano tue</h2>
+    <p class="sub">GrabBunny è una beta fatta da una persona sola. Ecco cosa fa con i tuoi dati.</p>
+    <ul class="facts">
+      <li>Niente account, niente email, niente password.</li>
+      <li>Le liste stanno sul tuo telefono. Al server arrivano solo i loro nomi, per scegliere dove mettere un contenuto.</li>
+      <li>I video servono solo a leggerli e si cancellano dal server appena finito.</li>
+      <li>GrabBunny ti dà testo e il link al post originale, mai una copia del video.</li>
+    </ul>
+    <p class="small"><a href="privacy.html">Informativa sulla privacy completa</a></p>
+  </section>
+
+  <section aria-labelledby="installa" id="installa">
+    <h2>Come si installa</h2>
+    <p class="sub">GrabBunny non è ancora sul Play Store, quindi si installa da questo sito. Ci vuole un minuto.</p>
+    <details open>
+      <summary>Installazione su Android</summary>
+      <div>
+        <ol>
+          <li>Tocca <b>Installa su Android</b> da questa pagina, dal telefono.</li>
+          <li>Apri il file <b>grabbunny.apk</b> dalle notifiche o da "File".</li>
+          <li>Se Android lo chiede, consenti al browser di <b>installare app sconosciute</b> (solo per questa volta: poi puoi togliere il permesso).</li>
+          <li>Tocca <b>Installa</b>. Fatto: ora GrabBunny compare nel menu Condividi.</li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>Perché Android mostra un avviso?</summary>
+      <div>
+        <p>Android avvisa per ogni app installata fuori dal Play Store, non solo per GrabBunny. Play Protect può chiedere di analizzarla: puoi accettare. Il file viene dalla pagina ufficiale delle versioni su GitHub.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Come ricevo gli aggiornamenti?</summary>
+      <div>
+        <p>Due modi:</p>
+        <ul>
+          <li>usa <a href="https://github.com/ImranR98/Obtainium">Obtainium</a>, un'app gratuita che controlla le nuove versioni da sola. Aggiungi l'indirizzo <a href="https://github.com/lucarock94/grabbunny-releases/releases">della pagina delle versioni di GrabBunny</a>;</li>
+          <li>oppure torna su questa pagina ogni tanto: il pulsante installa sempre l'ultima versione.</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>GrabBunny non riesce a leggere un video</summary>
+      <div>
+        <p>A volte le piattaforme bloccano la lettura. Salva il video nella galleria e in GrabBunny scegli <b>Carica dalla galleria</b>.</p>
+      </div>
+    </details>
+    <details>
+      <summary>È sicuro installare un APK fuori dal Play Store?</summary>
+      <div>
+        <p>Sì, se il file viene da una fonte ufficiale. GrabBunny si installa solo dalla <a href="https://github.com/lucarock94/grabbunny-releases/releases">pagina delle versioni su GitHub</a> e porta la firma di GrabBunny: Android non installa sopra un aggiornamento firmato da qualcun altro.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Quanto costa?</summary>
+      <div><p>Niente. La beta è gratuita e senza pubblicità.</p></div>
+    </details>
+  </section>
+
+  <section aria-labelledby="iphone" id="iphone">
+    <div class="ios">
+      <div>
+        <h2>Hai un iPhone?</h2>
+        <p>La versione iOS è in preparazione. Le novità escono nella pagina delle versioni.</p>
+      </div>
+      <a class="btn ghost" href="https://github.com/lucarock94/grabbunny-releases/releases">Pagina delle versioni</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="guide">
+    <h2 id="guide">Guide</h2>
+    <ul class="links">
+      <li><a href="ricette-da-tiktok-instagram.html">Salvare ricette da TikTok e Instagram</a></li>
+      <li><a href="film-serie-da-vedere.html">Una lista di film e serie dai video consigliati</a></li>
+      <li><a href="posti-da-visitare-tiktok.html">Salvare i posti visti su TikTok e Instagram</a></li>
+      <li><a href="album-da-ascoltare.html">Gli album consigliati nei reel, in una lista</a></li>
+      <li><a href="ritrovare-video-salvati-tiktok.html">Come ritrovare i video salvati su TikTok</a></li>
+      <li><a href="organizzare-salvati-instagram.html">Come organizzare i post salvati su Instagram</a></li>
+      <li><a href="app-per-salvare-video-social.html">App per salvare video dai social: cosa cambia</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  GrabBunny · beta · <a href="privacy.html">Privacy</a> · <a href="https://github.com/lucarock94/grabbunny-releases/releases">Versioni</a><br>
+  GrabBunny non è collegata a TikTok, Instagram, YouTube o Bring!. I nomi appartengono ai rispettivi proprietari.
+</footer>
+
+<!-- TODO: Cloudflare Web Analytics (senza cookie). Incolla qui lo snippet con il tuo token. -->
+</body>
+</html>
