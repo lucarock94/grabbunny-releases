@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://lucarock94.github.io/grabbunny-releases/sitemap.xml
